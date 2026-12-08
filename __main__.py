@@ -1,6 +1,6 @@
 import argparse
 
-from actions import add
+from actions import add, delete, update
 
 def main():
     
@@ -43,13 +43,18 @@ def main():
             exit(1)
         
         add(description=args.description, status=args.status)
-    
-    if args.action == "update" or args.action == "delete":
+        
+    elif args.action == "update" or args.action == "delete":
         
         if args.task is None:
-            print("Task ID is required when updating or deleting")
+            print("ERROR: Task ID is required when updating or deleting")
+            exit(1)
             
+        if args.action == "delete":
+            delete(task_selector=args.task)
         
+        if args.action == "update":
+                    update(task_selector=args.task, description=args.description)
     
     
 if __name__ == "__main__":

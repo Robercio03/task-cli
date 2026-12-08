@@ -1,5 +1,7 @@
 import argparse
 
+from actions import add
+
 def main():
     
     parser = argparse.ArgumentParser(description="A task tracker command-line tool.")
@@ -26,10 +28,27 @@ def main():
         help="Status of the task should be: todo, done or in-progress"
     )
     
+    parser.add_argument(
+        '--task',
+        '-ts',
+        type=int,
+        help="Select the task ID you want to work with."
+    )
+    
     args = parser.parse_args()
     
-    if args.action == "update":
-        print(f"The selected action is {args.action}")
+    if args.action == "add":
+        if args.description is None:
+            print("You need to add a description before adding a new task.")
+            exit(1)
+        
+        add(description=args.description, status=args.status)
+    
+    if args.action == "update" or args.action == "delete":
+        
+        if args.task is None:
+            print("Task ID is required when updating or deleting")
+            
         
     
     

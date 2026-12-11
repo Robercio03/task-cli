@@ -1,6 +1,7 @@
 import argparse
 
 from actions import add, delete, update
+from status import mark_in_progress, mark_done
 
 def main():
     
@@ -9,7 +10,7 @@ def main():
         'action',
         type=str,
         help="Action you want to perform",
-        choices=["add", "delete", "update"]
+        choices=["add", "delete", "update", "mark-in-progress", "mark-done"]
     )
     
     parser.add_argument(
@@ -30,7 +31,7 @@ def main():
     
     parser.add_argument(
         '--task',
-        '-ts',
+        '-t',
         type=int,
         help="Select the task ID you want to work with."
     )
@@ -43,19 +44,31 @@ def main():
             exit(1)
         
         add(description=args.description, status=args.status)
+        return
         
-    elif args.action == "update" or args.action == "delete":
-        
-        if args.task is None:
+    elif args.action == "list":
+        # todo
+        return
+    
+    if args.task is None:
             print("ERROR: Task ID is required when updating or deleting")
             exit(1)
             
-        if args.action == "delete":
-            delete(task_selector=args.task)
-        
-        if args.action == "update":
-                    update(task_selector=args.task, description=args.description)
+    if args.action == "delete":
+        delete(task_selector=args.task)
+
+    if args.action == "update":
+        if args.description is None:
+            print("If you want to update this task, indicate the new description")
+            return
+        update(task_selector=args.task, description=args.description)
     
+    if args.action == "mark-in-progress":
+        mark_in_progress(task_selector=args.task)
+        
+    if args.action == "mark-done":
+        mark_done(task_selector=args.task)
+
     
 if __name__ == "__main__":
     main()

@@ -78,6 +78,7 @@ def update(task_selector: int, description: str) -> None:
                 print(f"Trying to set the same description (ID: {task_selector})")
                 return
             task["description"] = description
+            task["updatedAt"] = datetime.datetime.now().isoformat()
             save_tasks(tasks)
             print(f"Task with ID {task_selector} has been updated")
             return

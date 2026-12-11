@@ -25,7 +25,7 @@ def add(description: str, status: str) -> None:
     new_entry = {
         "id": task_id,
         "description": description,
-        "status": status,
+        "status": "todo",
         "createdAt": datetime.datetime.now().isoformat(),
         "updatedAt": datetime.datetime.now().isoformat()
     }

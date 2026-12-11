@@ -6,59 +6,20 @@ from listing import list_tasks
 
 def main() -> None:
     
-    parser = argparse.ArgumentParser(description="A task tracker command-line tool.")
-    parser.add_argument(
-        'action',
-        type=str,
-        help="Action you want to perform",
-        choices=["add", "delete", "update", "mark-in-progress", "mark-done", "list"]
-    )
-    
-    parser.add_argument(
-        '--description', 
-        '-d',
-        type=str, 
-        help="Description of the task you want to update|add"
-    )
-    
-    parser.add_argument(
-        '--status',
-        '-s',
-        type=str,
-        choices=["todo","done","in-progress"],
-        help="Status of the task should be: todo, done or in-progress"
-    )
-    
-    parser.add_argument(
-        '--task',
-        '-t',
-        type=int,
-        help="Select the task ID you want to work with."
-    )
+    parser = build_parser()
     
     args = parser.parse_args()
     
     if args.action == "add":
-        if args.description is None:
-            parser.error("You need to add a description before adding a new task.")
-        
         add(description=args.description, status=args.status)
-        return
         
     elif args.action == "list":
         list_tasks(status_selector=args.status)
-        return
-    
-    if args.task is None:
-            parser.error(f"Task ID is required for {args.task}")
             
-    if args.action == "delete":
+    elif args.action == "delete":
         delete(task_selector=args.task)
 
     elif args.action == "update":
-        if args.description is None:
-            parser.error("If you want to update this task, indicate the new description")
-            return
         update(task_selector=args.task, description=args.description)
     
     elif args.action == "mark-in-progress":
@@ -67,6 +28,105 @@ def main() -> None:
     elif args.action == "mark-done":
         mark_done(task_selector=args.task)
 
+    
+    
+def build_parser() -> argparse.ArgumentParser:
+
+    parser = argparse.ArgumentParser(
+        description="A task tracker command-line tool."
+    )
+
+    subparsers = parser.add_subparsers(
+        dest="action",
+        required=True
+    )
+
+    add_parser = subparsers.add_parser(
+        "add",
+        help="Add a new task"
+    )
+
+    add_parser.add_argument(
+        "--description",
+        "-d",
+        type=str,
+        required=True
+    )
+
+    add_parser.add_argument(
+        "--status",
+        "-s",
+        choices=["todo", "done", "in-progress"]
+    )
+
+    delete_parser = subparsers.add_parser(
+        "delete",
+        help="Delete an existing task"
+    )
+
+    delete_parser.add_argument(
+        "--task",
+        "-t",
+        type=int,
+        required=True
+    ) 
+    
+    update_parser = subparsers.add_parser(
+        "update",
+        help="Update the description of an existing task"
+    )
+
+    update_parser.add_argument(
+        "--task",
+        "-t",
+        type=int,
+        required=True
+    )
+    
+    update_parser.add_argument(
+        "--description",
+        "-d",
+        type=int,
+        required=True
+    ) 
+    
+    list_parser = subparsers.add_parser(
+        "list",
+        help="List tasks"
+    )
+    
+    list_parser.add_argument(
+        "--status",
+        "-s",
+        type=str,
+        choices=["done", "in-progress", "todo"]
+    )
+    
+    mark_done_parser = subparsers.add_parser(
+        "mark-done",
+        help="Mark a task as done"
+    )
+    
+    mark_done_parser.add_argument(
+        "--task",
+        "-t",
+        type=int,
+        required=True
+    )
+    
+    mark_in_progress_parser = subparsers.add_parser(
+        "mark-in-progress",
+        help="Mark a task as in-progress"
+    )
+    
+    mark_in_progress_parser.add_argument(
+        "--task",
+        "-t",
+        type=int,
+        required=True
+    )
+    
+    return parser  
     
 if __name__ == "__main__":
     main()

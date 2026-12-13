@@ -1,6 +1,6 @@
 import datetime
 
-from json_tasks import save_tasks, load_tasks
+from .json_tasks import save_tasks, load_tasks
 
 def mark_in_progress(task_selector: int) -> None:
     tasks = load_tasks()

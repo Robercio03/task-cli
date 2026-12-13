@@ -1,5 +1,5 @@
 
-from json_tasks import save_tasks, load_tasks
+from .json_tasks import save_tasks, load_tasks
 
 def list_tasks(status_selector: str) -> None:
     tasks = load_tasks()

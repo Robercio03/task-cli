@@ -1,7 +1,7 @@
 
 import datetime
 
-from json_tasks import load_tasks, save_tasks
+from .json_tasks import load_tasks, save_tasks
 
 #######################################
 #
